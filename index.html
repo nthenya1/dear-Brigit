@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Tiger</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+    /* General body */
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #800020; /* burgundy */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Great Vibes', cursive;
+        overflow: hidden;
+    }
+
+    /* Intro button */
+    #intro {
+        font-family: 'Dancing Script', cursive;
+        font-weight: 700;
+        font-size: 3em;
+        color: #800020; /* burgundy text */
+        background-color: #000; /* black button to be visible */
+        padding: 20px 40px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        border: 2px solid #000;
+    }
+
+    #intro:hover {
+        transform: scale(1.1);
+    }
+
+    /* Scroll style */
+    #scroll {
+        display: none;
+        width: 70%;
+        max-width: 700px;
+        height: auto;
+        background-color: #000; /* black scroll */
+        padding: 50px 40px;
+        box-sizing: border-box;
+        color: #800020; /* burgundy letters */
+        font-family: 'Great Vibes', cursive;
+        font-size: 1.5em;
+        line-height: 1.6em;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        white-space: pre-wrap;
+        text-align: justify;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div id="intro">Hello Tiger</div>
+
+<div id="scroll"></div>
+
+<script>
+const intro = document.getElementById('intro');
+const scroll = document.getElementById('scroll');
+
+const letter = "Dear Brigit,\n\nShould be a very easy letter to write... but somehow I can't possibly say how happy you make me all in a letter. I love you, beautiful, with all my heart and to know that you love me back means everything. I have often thought about the immeasurable joy that will be ours some day when I get to spend every waking moment with my beautiful girl. You are the best part of my life and I adore you with each passing day. I love you... forever and always.";
+
+function typeLetter(text, element, index = 0) {
+    if (index < text.length) {
+        element.textContent += text[index];
+        index++;
+        setTimeout(() => typeLetter(text, element, index), 80);
+    }
+}
+
+intro.addEventListener('click', () => {
+    intro.style.display = 'none';
+    scroll.style.display = 'block';
+    typeLetter(letter, scroll);
+});
+</script>
+
+</body>
+</html>
